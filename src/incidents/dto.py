@@ -2,7 +2,6 @@
 Defines Data Transfer Objects (DTOs) for the Incidents module.
 """
 from pydantic import BaseModel
-from datetime import datetime
 
 from src.incidents.enums import IncidentStatus, IncidentSource
 

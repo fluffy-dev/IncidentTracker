@@ -8,7 +8,7 @@ from src.libs.base_model import Base
 from src.incidents.enums import IncidentStatus, IncidentSource
 
 
-class Incident(Base):
+class IncidentModel(Base):
     """
     SQLAlchemy model for an incident.
 

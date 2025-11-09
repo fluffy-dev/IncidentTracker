@@ -35,7 +35,7 @@ class IncidentService:
         """
         Retrieves a list of all incidents, applying optional filters.
         """
-        if limit < 0 or offset < 0:
+        if (limit is not None and limit < 0) or (offset is not None and offset < 0):
             raise PaginationError
 
         return await self.repo.get_list(

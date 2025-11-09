@@ -3,7 +3,7 @@ Service layer for incident business logic.
 """
 from typing import List, Optional
 
-from incidents.dto import IncidentCreateDTO
+from src.incidents.dto import IncidentCreateDTO
 from src.libs.exceptions import PaginationError
 
 from src.incidents.enums import IncidentStatus

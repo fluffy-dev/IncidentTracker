@@ -21,11 +21,11 @@ async def create_incident(dto: IncidentCreateDTO, service: IIncidentService):
 
 
 @router.get("/", response_model=List[IncidentDTO])
-async def get_incidents(service: IIncidentService, incident_status: Optional[IncidentStatus] = None):
+async def get_incidents(service: IIncidentService, incident_status: Optional[IncidentStatus] = None, limit: Optional[int] = 100, offset: Optional[int] = 0) -> List[IncidentDTO]:
     """
     Retrieves a list of all incidents, with an optional filter by status.
     """
-    return await service.get_all_incidents(incident_status)
+    return await service.get_all_incidents(incident_status, limit, offset)
 
 
 @router.patch("/{incident_id}", response_model=IncidentDTO)

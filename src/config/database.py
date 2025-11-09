@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     db_url_scheme: str = Field("postgresql+asyncpg", alias="DB_URL_SCHEME")
     db_host: str = Field("localhost", alias="DB_HOST")
     db_port: int = Field(5432, alias="DB_PORT")
-    db_name: str = Field("todo_db", alias="DB_NAME")
+    db_name: str = Field("incident_db", alias="DB_NAME")
     db_user: str = Field("postgres", alias="DB_USER")
     db_password: str = Field("postgres", alias="DB_PASSWORD")
     db_echo_log: bool = Field(False, alias="DB_ECHO_LOG")

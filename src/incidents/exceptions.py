@@ -1,6 +1,6 @@
+from src.libs.exceptions import NotFound
 
-
-class IncidentNotFound(Exception):
+class IncidentNotFound(NotFound):
     """
     Exception raised when an incident was not found.
     """

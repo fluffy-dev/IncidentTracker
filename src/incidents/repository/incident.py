@@ -2,7 +2,7 @@
 Repository layer for incident data access.
 """
 from typing import List, Optional
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from src.config.database import ISession
 
@@ -63,12 +63,14 @@ class IncidentRepository:
         """
         Updates the status of a specific incident.
         """
-        incident = await self.get_by_id(incident_id)
-        if incident:
-            incident.status = dto.status
-            await self.session.commit()
-            await self.session.refresh(incident)
-        return incident
+        stmt = update(IncidentModel).values(**dto.model_dump()).filter_by(id=incident_id).returning(IncidentModel)
+        result = await self.session.execute(stmt)
+        await self.session.commit()
+        instance = result.scalar_one_or_none()
+        if instance is None:
+            raise IncidentNotFound
+
+        return self._get_dto(instance)
 
     def _get_dto(self, instance: IncidentModel):
         """

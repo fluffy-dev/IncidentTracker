@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from src.lifespan import lifespan
 from src.handlers import exception_handlers
 from src.router import router
+from src.middleware import init_middleware
 
 def get_app() -> FastAPI:
     app = FastAPI(
@@ -21,5 +22,7 @@ def get_app() -> FastAPI:
         A simple health check endpoint to confirm the API is running.
         """
         return {"status": "ok"}
+
+    init_middleware(app)
 
     return app

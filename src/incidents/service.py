@@ -49,3 +49,9 @@ class IncidentService:
         Handles updating the status of an incident.
         """
         return await self.repo.update_status(incident_id, dto)
+
+    async def delete_incident(self, incident_id: int) -> None:
+        """
+        Handles deleting an incident.
+        """
+        return await self.repo.delete(incident_id)

@@ -20,7 +20,7 @@ async def create_incident(dto: IncidentCreateDTO, service: IIncidentService):
     return await service.create_incident(dto)
 
 
-@router.get("/", response_model=List[IncidentDTO])
+@router.get("/", response_model=List[IncidentDTO], status_code=status.HTTP_200_OK)
 async def get_incidents(service: IIncidentService, incident_status: Optional[IncidentStatus] = None, limit: Optional[int] = 100, offset: Optional[int] = 0) -> List[IncidentDTO]:
     """
     Retrieves a list of all incidents, with an optional filter by status.
@@ -28,7 +28,7 @@ async def get_incidents(service: IIncidentService, incident_status: Optional[Inc
     return await service.get_all_incidents(incident_status, limit, offset)
 
 
-@router.patch("/{incident_id}", response_model=IncidentDTO)
+@router.patch("/{incident_id}", response_model=IncidentDTO, status_code=status.HTTP_200_OK)
 async def update_incident_status(incident_id: int, dto: IncidentUpdateStatusDTO, service: IIncidentService):
     """
     Updates the status of a specific incident by its ID.
@@ -40,3 +40,10 @@ async def update_incident_status(incident_id: int, dto: IncidentUpdateStatusDTO,
             detail=f"Incident with id {incident_id} not found."
         )
     return updated_incident
+
+@router.delete("/{incident_id}", response_model=None, status_code=status.HTTP_204_NO_CONTENT)
+async def delete_incident(incident_id: int, service: IIncidentService):
+    """
+    Deletes an incident by its ID.
+    """
+    await service.delete_incident(incident_id)

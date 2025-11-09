@@ -2,7 +2,7 @@
 Repository layer for incident data access.
 """
 from typing import List, Optional
-from sqlalchemy import select, update
+from sqlalchemy import select, update, delete
 
 from src.config.database import ISession
 
@@ -71,6 +71,14 @@ class IncidentRepository:
             raise IncidentNotFound
 
         return self._get_dto(instance)
+
+    async def delete(self, incident_id: int) -> None:
+        """
+        Deletes a single incident by its ID.
+        """
+        stmt = delete(IncidentModel).where(IncidentModel.id == incident_id)
+        await self.session.execute(stmt)
+        await self.session.commit()
 
     def _get_dto(self, instance: IncidentModel):
         """

@@ -36,7 +36,7 @@ class IncidentRepository:
 
         return self._get_dto(incident)
 
-    async def get_list(self, offset: int, limit: int, status: Optional[IncidentStatus] = None) -> List[IncidentDTO]:
+    async def get_list(self, status: Optional[IncidentStatus] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> List[IncidentDTO]:
         """
         Retrieves a list of incidents, with optional filtering by status.
         """

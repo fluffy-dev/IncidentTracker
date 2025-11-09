@@ -15,5 +15,11 @@ def get_app() -> FastAPI:
 
     app.include_router(router)
 
+    @app.get("/health", tags=["Health Check"])
+    def health_check():
+        """
+        A simple health check endpoint to confirm the API is running.
+        """
+        return {"status": "ok"}
 
     return app

@@ -3,6 +3,7 @@ Service layer for incident business logic.
 """
 from typing import List, Optional
 
+from incidents.dto import IncidentCreateDTO
 from src.libs.exceptions import PaginationError
 
 from src.incidents.enums import IncidentStatus
@@ -20,10 +21,14 @@ class IncidentService:
     def __init__(self, repository: IIncidentRepository):
         self.repo = repository
 
-    async def create_incident(self, entity: IncidentEntity) -> IncidentDTO:
+    async def create_incident(self, dto: IncidentCreateDTO) -> IncidentDTO:
         """
         Handles the creation of a new incident.
         """
+        entity = IncidentEntity(
+            description=dto.description,
+            source=dto.source,
+        )
         return await self.repo.create(entity)
 
     async def get_all_incidents(self, status: Optional[IncidentStatus] = None, limit: Optional[int] = None, offset: Optional[int] = None) -> List[IncidentDTO]:

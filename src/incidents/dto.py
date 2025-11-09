@@ -1,10 +1,16 @@
 """
 Defines Data Transfer Objects (DTOs) for the Incidents module.
 """
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from src.incidents.enums import IncidentStatus, IncidentSource
 
+class IncidentCreateDTO(BaseModel):
+    """
+    DTO for creating a new incident.
+    """
+    description: str = Field(..., min_length=1)
+    source: IncidentSource
 
 class IncidentUpdateStatusDTO(BaseModel):
     """
